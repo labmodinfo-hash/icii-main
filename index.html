@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>ICII — Институт комплексных институциональных исследований</title>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:wght@400;500;600;700&amp;family=Golos+Text:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Golos Text',system-ui,sans-serif;color:#14213D;background:#EEF1F5}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(16px,3vw);padding-right:max(16px,3vw);box-sizing:border-box}
+.serif{font-family:'Literata',Georgia,serif}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.07em;text-transform:uppercase}
+.nav a{padding:8px 0;border-bottom:2px solid transparent;font-weight:500;font-size:15px;white-space:nowrap}
+.nav a:hover{border-bottom-color:var(--accent)}
+.nav-scroll{overflow-x:auto;scrollbar-width:thin}
+.card{background:#fff;border:1px solid #D8DEE8;border-radius:14px;transition:box-shadow .2s,transform .2s}
+.card:hover{box-shadow:0 10px 28px rgba(20,33,61,.12);transform:translateY(-2px)}
+.card:hover .card-title{color:var(--accent)}
+.row:hover .row-title{color:var(--accent)}
+.cta{display:inline-flex;align-items:center;min-height:48px;padding:0 26px;border-radius:999px;font-weight:600;font-size:15px;box-sizing:border-box}
+.cta-light{background:#fff;color:#14213D}
+.cta-light:hover{background:#E3B96B}
+.cta-ghost{color:#fff;border:1.5px solid rgba(255,255,255,.55)}
+.cta-ghost:hover{background:rgba(255,255,255,.12)}
+.cta-dark{background:#14213D;color:#fff}
+.cta-dark:hover{background:var(--accent)}
+a:focus-visible,button:focus-visible{outline:3px solid #E3B96B;outline-offset:2px}
+.net{position:static}
+.net summary{list-style:none;cursor:pointer;padding:9px 16px;border:1px solid #C3CBD9;border-radius:999px;font-weight:600;font-size:14px;white-space:nowrap;background:#fff}
+.net summary::-webkit-details-marker{display:none}
+.net summary:hover,.net[open] summary{border-color:var(--accent)}
+.net-panel{position:absolute;right:max(16px,3vw);top:calc(100% + 4px);z-index:30;min-width:280px;max-width:calc(100vw - 32px);box-sizing:border-box;background:#fff;border:1px solid #D8DEE8;border-radius:14px;box-shadow:0 10px 28px rgba(20,33,61,.14);padding:8px;display:flex;flex-direction:column}
+.net-panel a{padding:10px 12px;border-radius:8px;font-size:15px;font-weight:500}
+.net-panel a:hover{background:#EEF1F5;color:var(--accent)}
+@media (max-width:900px){.net-panel{right:auto;left:max(16px,3vw)}}
+.net-panel a{display:flex;flex-direction:column;gap:3px;white-space:normal}
+.hub-title{font-size:14px;font-weight:500;line-height:1.3}
+.hub-link{font-size:11px;color:#8D9AB5;font-family:ui-monospace,monospace}
+</style>
+</helmet>
+
+<div style="--accent: {{accent}}; background:#EEF1F5; color:#14213D; font-family:'Golos Text',system-ui,sans-serif; line-height:1.55">
+
+  <!-- Шапка -->
+  <header style="position:relative; z-index:20; background:#fff; border-bottom:1px solid #D8DEE8">
+    <div class="wrap" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px 32px; padding-top:16px; padding-bottom:10px">
+      <a href="#" aria-label="ICII, на главную" style="display:flex; align-items:center; gap:16px; min-width:0">
+        <span style="display:flex; flex-direction:column; gap:3px; flex:none">
+          <span class="serif" style="font-size:32px; font-weight:700; letter-spacing:.07em; line-height:1; color:#14213D">ICII</span>
+          <span style="height:3px; background:#E3B96B"></span>
+        </span>
+        <span style="font-size:13px; line-height:1.3; color:#3A4763; max-width:200px">Институт комплексных институциональных исследований</span>
+      </a>
+      <nav class="nav nav-scroll" aria-label="Основная навигация" style="display:flex; gap:26px; max-width:100%">
+        <a href="#napravleniya">Направления</a>
+        <a href="#materialy">Материалы</a>
+        <a href="#publikacii">Публикации</a>
+        <a href="#ponyatie">Глоссарий</a>
+        <a href="#about">Об институте</a>
+      </nav>
+      <details class="net">
+        <summary>Сеть лабораторий ▾</summary>
+        <div class="net-panel">
+          <a href="https://www.isdy.ru/" target="_blank" rel="noopener"><span class="hub-title">Социальная динамика и институциональная теория</span><span class="hub-link">isdy.ru</span></a>
+          <a href="https://isoh.ru/" target="_blank" rel="noopener"><span class="hub-title">Алгоритмический контроль и гибридная управляемость</span><span class="hub-link">isoh.ru</span></a>
+          <a href="https://isof.ru/" target="_blank" rel="noopener"><span class="hub-title">Визуальная семиотика и фольклор</span><span class="hub-link">isof.ru</span></a>
+          <a href="https://isi.org.ru/" target="_blank" rel="noopener"><span class="hub-title">Дискуссионный хаб</span><span class="hub-link">isi.org.ru</span></a>
+        </div>
+      </details>
+    </div>
+  </header>
+
+  <!-- Первый экран -->
+  <section class="wrap" style="padding-top:20px">
+    <div style="position:relative; overflow:hidden; border-radius:20px; background:#0B1424; min-height:560px; display:flex; align-items:flex-end">
+      <img src="./assets/675d5b6c30c9fa41a0b336900ed6a240.jpg" alt="Люди с телефонами в руках в полутёмном зале" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:70% 50%">
+      <div style="position:absolute; inset:0; background:linear-gradient(90deg, rgba(8,14,28,.94) 0%, rgba(8,14,28,.84) 40%, rgba(8,14,28,.3) 80%, rgba(8,14,28,.08) 100%)"></div>
+      <div style="position:relative; padding:clamp(24px,5vw,64px); max-width:800px; box-sizing:border-box">
+        <span class="mono" style="display:inline-block; padding:8px 14px; border:1px solid rgba(227,185,107,.6); border-radius:999px; color:#E3B96B; background:rgba(8,14,28,.5)">Историческая социология · институты · госуправление · РИСО</span>
+        <h1 class="serif" style="margin:22px 0 0; color:#fff; font-size:clamp(32px,4.6vw,56px); line-height:1.1; font-weight:500; letter-spacing:-0.015em; text-wrap:balance">Историческая социология: генезис властных институтов, госуправления и систем РИСО</h1>
+        <p style="margin:22px 0 0; color:#D7DEEC; font-size:18px; max-width:620px">Исследования на стыке исторической макросоциологии, теории институтов и теории коммуникаций. Разбираем, как механизмы конструирования легитимности и регулярного государства XVIII–XIX веков заложили ДНК современных социальных систем.</p>
+        <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:32px">
+          <a class="cta cta-light" href="#materialy">Свежие исследования</a>
+          <a class="cta cta-ghost" href="#napravleniya">Направления</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Направления -->
+  <section id="napravleniya">
+    <div class="wrap" style="padding-top:72px; padding-bottom:72px">
+      <h2 class="serif" style="margin:0 0 28px; font-size:clamp(28px,3.4vw,40px); font-weight:500">Проекты и направления</h2>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:20px">
+        <a href="#" class="card" style="display:flex; flex-direction:column; gap:10px; padding:26px">
+          <span class="mono" style="color:#8A6420">Направление</span>
+          <span class="serif card-title" style="font-size:22px; line-height:1.25; font-weight:500">Археология госуправления</span>
+          <span style="color:#3A4763; font-size:15px">Эволюция регламентов, коллегий и Табели о рангах от Петровской эпохи до современности.</span>
+          <span style="margin-top:auto; padding-top:14px; font-size:14px; font-weight:600">Смотреть работы →</span>
+        </a>
+        <a href="#" class="card" style="display:flex; flex-direction:column; gap:10px; padding:26px">
+          <span class="mono" style="color:#8A6420">Направление</span>
+          <span class="serif card-title" style="font-size:22px; line-height:1.25; font-weight:500">Исторический РИСО</span>
+          <span style="color:#3A4763; font-size:15px">Генезис государственных коммуникаций, пиара и медиарегулирования XVIII–XIX веков.</span>
+          <span style="margin-top:auto; padding-top:14px; font-size:14px; font-weight:600">Смотреть работы →</span>
+        </a>
+        <a href="#" class="card" style="display:flex; flex-direction:column; gap:10px; padding:26px">
+          <span class="mono" style="color:#8A6420">Направление</span>
+          <span class="serif card-title" style="font-size:22px; line-height:1.25; font-weight:500">Культурная политика</span>
+          <span style="color:#3A4763; font-size:15px">Инструменты имперской вестернизации и распространение музыкальных инструментов как маркеров цивилизационного статуса.</span>
+          <span style="margin-top:auto; padding-top:14px; font-size:14px; font-weight:600">Смотреть работы →</span>
+        </a>
+        <a href="https://www.isdy.ru/glossary/" target="_blank" rel="noopener" class="card" style="display:flex; flex-direction:column; gap:10px; padding:26px">
+          <span class="mono" style="color:#8A6420">Словарь</span>
+          <span class="serif card-title" style="font-size:22px; line-height:1.25; font-weight:500">Глоссарий ICII</span>
+          <span style="color:#3A4763; font-size:15px">Академический словарь ключевых понятий исторической социологии и теории систем.</span>
+          <span style="margin-top:auto; padding-top:14px; font-size:14px; font-weight:600">Смотреть работы →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Свежие исследования -->
+  <section id="materialy" style="border-top:1px solid #D8DEE8">
+    <div class="wrap" style="padding-top:72px; padding-bottom:80px">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:16px 24px; margin-bottom:32px">
+        <h2 class="serif" style="margin:0; font-size:clamp(28px,3.4vw,40px); font-weight:500">Свежие исследования</h2>
+        <div style="display:flex; flex-wrap:wrap; gap:8px">
+          <sc-for list="{{pills}}" as="p" hint-placeholder-count="5">
+            <button type="button" onClick="{{p.pick}}" aria-pressed="{{p.pressed}}" style="{{p.style}}">{{p.label}}</button>
+          </sc-for>
+        </div>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr)); gap:24px">
+
+        <sc-if value="{{showDigital}}" hint-placeholder-val="{{ true }}">
+        <a href="#" class="card" style="display:flex; flex-direction:column; overflow:hidden">
+          <img src="./assets/dfdbc161a7d84c1dd812d35b38381160.jpg" alt="Светящаяся вывеска со словом SOCIAL на тёмном фасаде" style="display:block; width:100%; height:220px; object-fit:cover">
+          <span style="display:flex; flex-direction:column; gap:12px; padding:24px 26px 26px; flex:1">
+            <span class="mono" style="color:#2D4FD6">Археология госуправления</span>
+            <span class="serif card-title" style="font-size:23px; line-height:1.28; font-weight:500">Рождение регулярного государства: как петровские коллегии изменили логику отечественной бюрократии</span>
+            <span style="color:#3A4763; font-size:15px">Разбираем переход от приказной системы к коллегиям, Генеральному регламенту и Табели о рангах. Показываем, как единые процедуры, коллегиальность и формализованная служба задали логику отечественной бюрократии на столетия вперёд.</span>
+            <span style="margin-top:auto; padding-top:14px; border-top:1px solid #E1E6EE; display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 16px; font-size:13px; color:#5A6785">
+              <span>госуправление · коллегии · Табель о рангах</span>
+              <span style="font-weight:600; color:#14213D">Читать · 9 мин →</span>
+            </span>
+          </span>
+        </a>
+        </sc-if>
+
+        <sc-if value="{{showManagement}}" hint-placeholder-val="{{ true }}">
+        <a href="#" class="card" style="display:flex; flex-direction:column; overflow:hidden">
+          <img src="./assets/f3f9d6e27e527e3be9aea7ff8e80a8a0.jpg" alt="Пустая аудитория с деревянными креслами" style="display:block; width:100%; height:220px; object-fit:cover">
+          <span style="display:flex; flex-direction:column; gap:12px; padding:24px 26px 26px; flex:1">
+            <span class="mono" style="color:#2D4FD6">Исторический РИСО</span>
+            <span class="serif card-title" style="font-size:23px; line-height:1.28; font-weight:500">Пиар Просвещения: технологии конструирования имиджа Российской империи в переписке Екатерины II с Вольтером</span>
+            <span style="color:#3A4763; font-size:15px">Переписка с первыми лицами европейской публичной сферы как инструмент государственных коммуникаций. Анализируем, как конструировалась репутация «просвещённой монархии» и какую роль в этом играло медиарегулирование.</span>
+            <span style="margin-top:auto; padding-top:14px; border-top:1px solid #E1E6EE; display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 16px; font-size:13px; color:#5A6785">
+              <span>РИСО · легитимность · имидж государства</span>
+              <span style="font-weight:600; color:#14213D">Читать · 8 мин →</span>
+            </span>
+          </span>
+        </a>
+        </sc-if>
+
+        <sc-if value="{{showInstitutes}}" hint-placeholder-val="{{ true }}">
+        <a href="#" class="card" style="display:flex; flex-direction:column; overflow:hidden">
+          <img src="./assets/55ec05249a1eac69e6f75af41574aeb5.jpg" alt="Читальный зал старой университетской библиотеки" style="display:block; width:100%; height:220px; object-fit:cover">
+          <span style="display:flex; flex-direction:column; gap:12px; padding:24px 26px 26px; flex:1">
+            <span class="mono" style="color:#2D4FD6">Культурная политика</span>
+            <span class="serif card-title" style="font-size:23px; line-height:1.28; font-weight:500">Звуки вестернизации: как импорт органов и клавесинов в XVIII веке служил проводником государственной культурной политики</span>
+            <span style="color:#3A4763; font-size:15px">Музыкальные инструменты как маркеры цивилизационного статуса при дворе и в дворянской среде. Рассматриваем, как импорт и распространение «европейских» практик становился инструментом имперской вестернизации.</span>
+            <span style="margin-top:auto; padding-top:14px; border-top:1px solid #E1E6EE; display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 16px; font-size:13px; color:#5A6785">
+              <span>культурная политика · вестернизация · статус</span>
+              <span style="font-weight:600; color:#14213D">Читать · 9 мин →</span>
+            </span>
+          </span>
+        </a>
+        </sc-if>
+
+        <sc-if value="{{showCulture}}" hint-placeholder-val="{{ true }}">
+        <a href="https://www.isdy.ru/glossary/" target="_blank" rel="noopener" class="card" style="display:flex; flex-direction:column; overflow:hidden">
+          <span style="display:flex; align-items:center; justify-content:center; width:100%; height:220px; background:linear-gradient(135deg,#14213D 0%,#2D4FD6 100%); color:#C9D2E3" class="mono">Глоссарий ICII</span>
+          <span style="display:flex; flex-direction:column; gap:12px; padding:24px 26px 26px; flex:1">
+            <span class="mono" style="color:#2D4FD6">Глоссарий ICII</span>
+            <span class="serif card-title" style="font-size:23px; line-height:1.28; font-weight:500">Регулярное государство и легитимность: ключевые понятия исторической социологии власти</span>
+            <span style="color:#3A4763; font-size:15px">Вводный обзор терминов, на которых строятся наши исследования: регулярное государство, легитимность, институты, РИСО. Каждое понятие дано с опорой на научную традицию и историческими примерами.</span>
+            <span style="margin-top:auto; padding-top:14px; border-top:1px solid #E1E6EE; display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 16px; font-size:13px; color:#5A6785">
+              <span>глоссарий · институты · теория систем</span>
+              <span style="font-weight:600; color:#14213D">Читать · 7 мин →</span>
+            </span>
+          </span>
+        </a>
+        </sc-if>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Опубликованные материалы -->
+  <section id="publikacii" style="background:#fff; border-top:1px solid #D8DEE8; border-bottom:1px solid #D8DEE8">
+    <div class="wrap" style="padding-top:72px; padding-bottom:72px">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:12px 24px; margin-bottom:28px">
+        <h2 class="serif" style="margin:0; font-size:clamp(28px,3.4vw,40px); font-weight:500">Опубликованные материалы</h2>
+        <span style="color:#3A4763; font-size:15px; max-width:420px">Научные статьи, главы и доклады участников группы с указанием авторов и места работы.</span>
+      </div>
+      <a href="https://elibrary.ru/item.asp?id=93703954" target="_blank" rel="noopener" class="row" style="display:flex; flex-wrap:wrap; gap:12px 40px; padding:28px 0; border-top:1px solid #D8DEE8">
+        <span class="serif" style="flex:0 0 90px; font-size:26px; font-weight:500; line-height:1.2; color:#3A4763">2026</span>
+        <span style="flex:1 1 360px; min-width:0; display:flex; flex-direction:column; gap:8px">
+          <span class="mono" style="color:#2D4FD6">Статья в журнале</span>
+          <span class="serif row-title" style="font-size:23px; line-height:1.3; font-weight:500">К когнитивной истории Санкт-Петербурга XVIII века: обзор современной литературы</span>
+          <span style="font-size:16px; font-weight:500">М. В. Рубцова, В. Г. Павенков, А. В. Рубцова</span>
+          <span style="font-size:14px; color:#3A4763">Государственный университет морского и речного флота имени адмирала С.О. Макарова; Санкт-Петербургский государственный институт кино и телевидения</span>
+          <span style="font-size:14px; color:#5A6785">«Власть истории и история власти», 2026, т. 12, № 6 (72), с. 296–306</span>
+        </span>
+        <span style="flex:none; font-size:14px; font-weight:600; align-self:flex-start; padding-top:6px">Читать →</span>
+      </a>
+      <a href="https://elibrary.ru/item.asp?id=93463414" target="_blank" rel="noopener" class="row" style="display:flex; flex-wrap:wrap; gap:12px 40px; padding:28px 0; border-top:1px solid #D8DEE8">
+        <span class="serif" style="flex:0 0 90px; font-size:26px; font-weight:500; line-height:1.2; color:#3A4763">2026</span>
+        <span style="flex:1 1 360px; min-width:0; display:flex; flex-direction:column; gap:8px">
+          <span class="mono" style="color:#2D4FD6">Статья в журнале</span>
+          <span class="serif row-title" style="font-size:23px; line-height:1.3; font-weight:500">Картирование мышления как метод реконструкции городского пространства Санкт-Петербурга XVIII века</span>
+          <span style="font-size:16px; font-weight:500">М. В. Рубцова, В. Г. Павенков</span>
+          <span style="font-size:14px; color:#3A4763">Государственный университет морского и речного флота имени адмирала С.О. Макарова, Санкт-Петербург</span>
+          <span style="font-size:14px; color:#5A6785">«Исторический бюллетень», 2026, т. 9, № 6, с. 182–187. DOI: 10.58224/2658-5685-2026-9-6-182-187</span>
+        </span>
+        <span style="flex:none; font-size:14px; font-weight:600; align-self:flex-start; padding-top:6px">Читать →</span>
+      </a>
+      <a href="https://elibrary.ru/item.asp?id=80439630" target="_blank" rel="noopener" class="row" style="display:flex; flex-wrap:wrap; gap:12px 40px; padding:28px 0; border-top:1px solid #D8DEE8">
+        <span class="serif" style="flex:0 0 90px; font-size:26px; font-weight:500; line-height:1.2; color:#3A4763">2025</span>
+        <span style="flex:1 1 360px; min-width:0; display:flex; flex-direction:column; gap:8px">
+          <span class="mono" style="color:#2D4FD6">Статья в сборнике трудов конференции</span>
+          <span class="serif row-title" style="font-size:23px; line-height:1.3; font-weight:500">Клавесин в придворной музыкальной жизни Санкт-Петербурга XVIII века</span>
+          <span style="font-size:16px; font-weight:500">А. В. Рубцова, М. В. Рубцова</span>
+          <span style="font-size:14px; color:#3A4763">Государственный университет морского и речного флота имени адмирала С.О. Макарова, Санкт-Петербург</span>
+          <span style="font-size:14px; color:#5A6785">Сборник научных статей национальной научно-практической конференции профессорско-преподавательского состава ГУМРФ имени адмирала С.О. Макарова, Санкт-Петербург, 2025, с. 71–75</span>
+        </span>
+        <span style="flex:none; font-size:14px; font-weight:600; align-self:flex-start; padding-top:6px">Читать →</span>
+      </a>
+      <a href="https://elibrary.ru/item.asp?id=80439562" target="_blank" rel="noopener" class="row" style="display:flex; flex-wrap:wrap; gap:12px 40px; padding:28px 0; border-top:1px solid #D8DEE8; border-bottom:1px solid #D8DEE8">
+        <span class="serif" style="flex:0 0 90px; font-size:26px; font-weight:500; line-height:1.2; color:#3A4763">2025</span>
+        <span style="flex:1 1 360px; min-width:0; display:flex; flex-direction:column; gap:8px">
+          <span class="mono" style="color:#2D4FD6">Статья в сборнике трудов конференции</span>
+          <span class="serif row-title" style="font-size:23px; line-height:1.3; font-weight:500">Церковный раскол в XVII в.: культурно-идеологический аспект</span>
+          <span style="font-size:16px; font-weight:500">О. В. Павенков, М. В. Рубцова, И. М. Шмелев</span>
+          <span style="font-size:14px; color:#3A4763">Университет при Межпарламентской Ассамблее ЕврАзЭс; ГУМРФ имени адмирала С.О. Макарова; НИУ «Высшая школа экономики»</span>
+          <span style="font-size:14px; color:#5A6785">Сборник научных статей национальной научно-практической конференции профессорско-преподавательского состава ГУМРФ имени адмирала С.О. Макарова, Санкт-Петербург, 2025, с. 243–247</span>
+        </span>
+        <span style="flex:none; font-size:14px; font-weight:600; align-self:flex-start; padding-top:6px">Читать →</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Термин дня -->
+  <section id="ponyatie" class="wrap" style="padding-top:72px; padding-bottom:72px">
+    <div style="background:#14213D; color:#fff; border-radius:20px; padding:clamp(28px,5vw,56px); display:flex; flex-wrap:wrap; gap:32px 56px; align-items:center">
+      <div style="flex:3 1 400px; min-width:0">
+        <div class="mono" style="color:#E3B96B">Глоссарий ICII · термин дня</div>
+        <div class="serif" style="margin-top:14px; font-size:clamp(30px,4vw,44px); line-height:1.1; font-weight:500">Регулярное государство</div>
+        <div style="margin-top:10px; color:#8FA4F2; font-size:16px; font-style:italic">Regular State · «хорошо упорядоченное полицейское государство» (М. Раефф)</div>
+        <p style="margin:18px 0 0; color:#D7DEEC; font-size:17px; max-width:640px">Тип государства раннего Нового времени, где управление опирается на единые писаные регламенты, коллегиальные органы, штатную службу и ранговую иерархию. Власть здесь стремится не только приказывать, но и «упорядочивать» общество, а потому нуждается в собственной символической и коммуникативной поддержке.</p>
+      </div>
+      <div style="flex:1 1 220px; min-width:0">
+        <a class="cta cta-light" href="https://www.isdy.ru/glossary/" target="_blank" rel="noopener">Открыть глоссарий →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Манифест -->
+  <section id="about" style="background:#fff; border-top:1px solid #D8DEE8">
+    <div class="wrap" style="padding-top:72px; padding-bottom:72px">
+      <div style="max-width:780px">
+        <div class="mono" style="color:#3A4763">Манифест проекта</div>
+        <h2 class="serif" style="margin:14px 0 0; font-size:clamp(28px,3.6vw,42px); line-height:1.15; font-weight:500; text-wrap:balance">Исторические корни современных институтов власти и коммуникаций</h2>
+        <p style="margin:22px 0 0; font-size:18px; color:#3A4763; line-height:1.7">Институт комплексных институциональных исследований (ICII) создан для тех, кто ищет истоки современных социальных систем в истории. Мы объединяем историческую макросоциологию, теорию институтов и теорию коммуникаций, чтобы разбирать, как складывались регулярное государство, система государственных коммуникаций (РИСО) и культурная политика XVIII–XIX веков. Без сухого канцелярита, но с опорой на фундаментальную научную традицию.</p>
+        <a class="cta cta-dark" href="#materialy" style="margin-top:28px">Перейти к архиву исследований</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Команда -->
+  <section id="komanda" style="background:#EEF1F5; border-top:1px solid #D8DEE8">
+    <div class="wrap" style="padding-top:64px; padding-bottom:64px">
+      <h2 class="serif" style="margin:0 0 32px; font-size:clamp(28px,3.4vw,40px); font-weight:500">Команда</h2>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:28px">
+        <div style="display:flex; align-items:center; gap:16px">
+          <span class="serif" style="flex:none; width:72px; height:72px; border-radius:50%; background:#E4E9F5; color:#2D4FD6; display:flex; align-items:center; justify-content:center; font-size:26px; font-weight:500">МР</span>
+          <span class="serif" style="font-size:22px; font-weight:500">Мария</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:16px">
+          <span class="serif" style="flex:none; width:72px; height:72px; border-radius:50%; background:#F4E9D3; color:#8A6420; display:flex; align-items:center; justify-content:center; font-size:26px; font-weight:500">АР</span>
+          <span class="serif" style="font-size:22px; font-weight:500">Анна</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:16px">
+          <span class="serif" style="flex:none; width:72px; height:72px; border-radius:50%; background:#D9EEE8; color:#0E6B5C; display:flex; align-items:center; justify-content:center; font-size:26px; font-weight:500">ОП</span>
+          <span class="serif" style="font-size:22px; font-weight:500">Олег</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:16px">
+          <span class="serif" style="flex:none; width:72px; height:72px; border-radius:50%; background:#E8DFF5; color:#7A3FB5; display:flex; align-items:center; justify-content:center; font-size:26px; font-weight:500">ВП</span>
+          <span class="serif" style="font-size:22px; font-weight:500">Владимир</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Подвал -->
+  <footer id="kontakty" style="background:#0E172B; color:#C9D2E3">
+    <div class="wrap" style="display:flex; flex-wrap:wrap; gap:32px 64px; padding-top:48px; padding-bottom:32px">
+      <div style="flex:1.5 1 300px; min-width:0">
+        <div class="serif" style="font-size:26px; font-weight:700; letter-spacing:.07em; color:#fff">ICII</div>
+        <div style="margin-top:6px; font-size:15px; color:#fff">Институт комплексных институциональных исследований</div>
+        <p style="margin:12px 0 0; max-width:380px; font-size:14px">Исследовательская группа по исторической социологии.</p>
+      </div>
+      <div style="flex:1 1 200px; min-width:0; font-size:14px; display:flex; flex-direction:column; gap:8px">
+        <span class="mono" style="color:#E3B96B; margin-bottom:6px">Контакты</span>
+        <span>anieru@isof.ru</span>
+        <a href="https://t.me/anieru" style="border-bottom:1px solid #5B6C93; align-self:flex-start">Telegram: @anieru</a>
+      </div>
+      <div style="flex:1 1 160px; min-width:0; font-size:14px; display:flex; flex-direction:column; gap:8px">
+        <span class="mono" style="color:#E3B96B; margin-bottom:6px">Разделы</span>
+        <a href="#napravleniya">Направления</a>
+        <a href="#materialy">Материалы</a>
+        <a href="#publikacii">Публикации</a>
+        <a href="#ponyatie">Глоссарий</a>
+        <a href="#komanda">Команда</a>
+      </div>
+    </div>
+    <div style="border-top:1px solid #26324F">
+      <div class="wrap" style="padding-top:18px; padding-bottom:22px; font-size:13px; color:#8D9AB5">© 2026 ICII.RU — Институт комплексных институциональных исследований</div>
+      <div class="wrap" style="padding-bottom:26px; font-size:13px; color:#8D9AB5"><a href="https://icii.ru" style="border-bottom:1px solid #5B6C93">КОМПЛЕКСНЫЕ ИНСТИТУЦИОНАЛЬНЫЕ ИССЛЕДОВАНИЯ [ICII]</a> — Историческая социология госуправления, культурной политики XVIII–XIX вв. и систем РИСО (icii.ru)</div>
+    </div>
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2D4FD6","options":["#2D4FD6","#0E6B5C","#7A3FB5","#B4411F"]},"$preview":{"width":1440,"height":4300}}'>
+class Component extends DCLogic {
+  state = { filter: 'all' };
+  renderVals() {
+    const f = this.state.filter;
+    const defs = [
+      ['all', 'Все материалы'],
+      ['management', 'Исторический РИСО'],
+      ['digital', 'Госуправление'],
+      ['institutes', 'Культурная политика'],
+      ['culture', 'Глоссарий']
+    ];
+    const base = 'padding:8px 16px;border-radius:999px;border-width:1px;border-style:solid;font-family:inherit;font-size:13px;cursor:pointer;';
+    const on = 'background:#14213D;border-color:#14213D;color:#fff;';
+    const off = 'background:#fff;border-color:#C3CBD9;color:#14213D;';
+    const vis = (k) => f === 'all' || f === k;
+    return {
+      accent: this.props.accent ?? '#2D4FD6',
+      pills: defs.map(([k, l]) => ({
+        label: l,
+        pressed: f === k,
+        style: base + (f === k ? on : off),
+        pick: () => this.setState({ filter: k })
+      })),
+      showDigital: vis('digital'),
+      showManagement: vis('management'),
+      showInstitutes: vis('institutes'),
+      showCulture: vis('culture')
+    };
+  }
+}
+</script>
+</body>
+</html>
